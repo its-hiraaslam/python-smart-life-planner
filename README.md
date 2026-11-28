@@ -329,6 +329,6 @@ Costs are illustrative estimates. There is no live road, weather or hotel data. 
 
 ## 15. Author
 
-- Name: *Your Name* (edit `config/developer.json`)
-- GitHub: [hiraaslam-data](https://github.com/hiraaslam-data)
-- Email: *your-email@example.com* (placeholder)
+- Name: *Hira Aslam* 
+- GitHub: [its-hiraaslam](https://github.com/its-hiraaslam)
+- Email: *hirachaudhary759@gmail.com* 
