@@ -1,172 +1,335 @@
+<p align="center"><img src="assets/banner.svg" alt="Smart Life Planner banner" width="100%"></p>
+
 <p align="center">
-  <img src="assets/banner.svg" alt="Smart Life Planner Banner" width="100%">
+  <a href="https://its-hiraaslam.github.io/python-smart-life-planner/"><img src="assets/preview_button.svg" alt="Open the live HTML preview" width="420"></a>
 </p>
 
-# Smart Life Planner - Pakistan Trip Planner & Monthly Budget Manager
+<p align="center">
+  <a href="https://its-hiraaslam.github.io/python-smart-life-planner/"><b>Live Preview</b></a> ·
+  <a href="https://its-hiraaslam.github.io/python-smart-life-planner/#trip">Trip Planner</a> ·
+  <a href="https://its-hiraaslam.github.io/python-smart-life-planner/#month">Monthly Budget</a> ·
+  <a href="https://its-hiraaslam.github.io/python-smart-life-planner/#flow">Flowcharts</a>
+</p>
+
+<p align="center">
+  <a href="https://its-hiraaslam.github.io/python-smart-life-planner/"><img src="static/images/screenshot_dashboard.png" alt="Dashboard of the HTML preview" width="90%"></a>
+</p>
+
+# Smart Life Planner: Pakistan Trip Planner & Monthly Budget Manager
 
 ## 1. Project Overview
+Smart Life Planner is a Python application with a console menu and a Flask web interface. It helps people in Pakistan plan a trip within a budget and manage monthly money. **All travel costs are estimates, not live market prices.**
 
-Smart Life Planner is a Python application (console menu **and** Flask web interface) that helps individuals, families and groups in Pakistan plan trips within a budget and manage their monthly money. **All travel costs are estimates, not guaranteed market prices.**
+| Task | Main file | Topic |
+|------|-----------|-------|
+| [Pakistan Trip Planner](#3-pakistan-trip-planner) | `services/trip_planner.py` | Budget-based trip planning, alternatives, itinerary |
+| [Monthly Budget Manager](#4-monthly-budget-manager) | `services/budget_manager.py`, `models/budget.py` | Planned vs actual spending and savings |
+| [Travel Emergency Support](#5-travel-emergency-support) | `services/disruption_recovery.py` | Simulated disruption costs and recovery tips |
+| [Budget Stress Test](#6-budget-stress-test) | `services/budget_stress_test.py` | Whether the trip budget survives extra costs |
 
-**Objectives:** calculate trip costs, check feasibility, suggest *verified* alternatives, generate day-wise itineraries, prepare for disruptions, stress-test budgets, track monthly spending and savings, and produce PDF reports.
+<p align="center"><img src="assets/overview.svg" alt="Project overview cards" width="100%"></p>
 
-**Target users:** students, families, friend groups and travellers planning budget trips; anyone managing a household or personal monthly budget.
+<details>
+<summary><b>More preview screenshots</b></summary>
+<br>
+<p align="center">
+  <img src="static/images/screenshot_trip_planner.png" alt="Trip cost breakdown and itinerary" width="68%">
+  <img src="static/images/screenshot_mobile.png" alt="Mobile view" width="24%">
+</p>
+</details>
 
-<p align="center"><img src="assets/overview.svg" alt="Feature overview" width="100%"></p>
-
-| Item | Type | Purpose |
-|---|---|---|
-| Pakistan Trip Planner | Main module 1 | Budget-based trip planning, optimization, modification, itinerary, PDF |
-| Monthly Budget Manager | Main module 2 (separate) | Planned vs actual spending, savings, overspending, PDF |
-| Travel Emergency Support | Extra feature 1 (inside Trip Planner) | Simulated disruption costs and recovery options |
-| Budget Stress Test | Extra feature 2 (inside Trip Planner) | Tests whether the trip budget survives unexpected costs |
-
-## 2. Main Features
-
-1. **Pakistan Trip Planner** - 9 destinations stored in `data/destinations.json`; transport, rooms (ceil), accommodation (0 for zero nights), food, activities, 10% emergency allowance, total, per person, remaining/shortage; Within / Exactly Within / Over Budget; verified alternatives (budget increase, fewer travellers, shorter trip, other destination, cheaper category, transport or accommodation); modify, review, confirm or cancel; day-wise itinerary.
-2. **Monthly Budget Manager** - Home & Kitchen and Personal Finance budgets, custom categories, add/edit/delete categories and expenses, planned vs actual, remaining, overspending, savings and savings %, JSON save/load, CSV export, PDF report.
-3. **Travel Emergency Support** *(inside Trip Planner)* - simulate road blockage (1/2/3 days), snowfall, landslide or a custom emergency; additional accommodation, food, transport and other costs; updated cost and shortage; recovery tips. **Simulation only: the app has no live road data and never says a road is open, closed or safe.** Partner deals appear only if a verified deal is configured in `data/partner_deals.json` (none are included).
-4. **Budget Stress Test** *(inside Trip Planner)* - combine hotel, food and transport increases, emergencies, longer stay, road-blockage stay and custom costs. Results: **Safe Within Budget**, **Budget at Risk** (remaining under 5% of budget, including exactly PKR 0 left) or **Over Budget**, always computed from real numbers. It reuses the same `TripCostCalculator`.
-
-## 3. Folder Structure
-
+## 2. Folder Structure
 ```text
 python-smart-life-planner/
-├── main.py                  # console application
-├── app.py                   # Flask backend
-├── requirements.txt  .gitignore  README.md  TEST_RESULTS.txt
-├── config/developer.json
-├── models/        destination.py expense.py trip.py budget.py
-├── services/      trip_planner.py trip_calculator.py feasibility_checker.py trip_optimizer.py
-│                  disruption_recovery.py budget_stress_test.py budget_manager.py report_generator.py
-├── utils/         validators.py calculations.py data_manager.py
-├── pdf/           pdf_generator.py
-├── data/          destinations.json trips.json budgets.json partner_deals.json
-├── templates/     index.html          # the web application page
-├── static/        css/style.css  js/app.js  images/ (screenshots)
-├── assets/        banner.svg overview.svg *_flow.svg uml_diagram.svg
-├── reports/       .gitkeep
-└── tests/         test_trip_planner.py test_trip_calculator.py test_feasibility_checker.py
-                   test_trip_optimizer.py test_disruption_recovery.py test_budget_stress_test.py
-                   test_budget_manager.py test_validators.py test_data_manager.py
-                   test_pdf_generator.py test_console.py test_web.py conftest.py
+├── assets/
+│   ├── banner.svg
+│   ├── budget_stress_test_flow.svg
+│   ├── disruption_recovery_flow.svg
+│   ├── monthly_budget_flow.svg
+│   ├── overview.svg
+│   ├── preview_button.svg
+│   ├── trip_planner_flow.svg
+│   └── uml_diagram.svg
+├── config/
+│   └── developer.json
+├── data/
+│   ├── budgets.json
+│   ├── destinations.json
+│   ├── partner_deals.json
+│   └── trips.json
+├── models/
+│   ├── __init__.py
+│   ├── budget.py
+│   ├── destination.py
+│   ├── expense.py
+│   └── trip.py
+├── pdf/
+│   ├── __init__.py
+│   └── pdf_generator.py
+├── reports/
+│   └── .gitkeep
+├── services/
+│   ├── __init__.py
+│   ├── budget_manager.py
+│   ├── budget_stress_test.py
+│   ├── disruption_recovery.py
+│   ├── feasibility_checker.py
+│   ├── report_generator.py
+│   ├── trip_calculator.py
+│   ├── trip_optimizer.py
+│   └── trip_planner.py
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   ├── images/
+│   │   ├── screenshot_dashboard.png
+│   │   ├── screenshot_mobile.png
+│   │   └── screenshot_trip_planner.png
+│   └── js/
+│       └── app.js
+├── templates/
+│   └── index.html
+├── tests/
+│   ├── __init__.py
+│   ├── conftest.py
+│   ├── test_budget_manager.py
+│   ├── test_budget_stress_test.py
+│   ├── test_console.py
+│   ├── test_data_manager.py
+│   ├── test_disruption_recovery.py
+│   ├── test_feasibility_checker.py
+│   ├── test_pdf_generator.py
+│   ├── test_trip_calculator.py
+│   ├── test_trip_optimizer.py
+│   ├── test_trip_planner.py
+│   ├── test_validators.py
+│   └── test_web.py
+├── utils/
+│   ├── __init__.py
+│   ├── calculations.py
+│   ├── data_manager.py
+│   └── validators.py
+├── .gitignore
+├── README.md
+├── TEST_RESULTS.txt
+├── app.py
+├── index.html
+├── main.py
+└── requirements.txt
 ```
 
-## 4. Pakistan Trip Planner
+---
 
-**Inputs:** budget (PKR), travellers (1-50), departure city, destination, days (1-30), nights (0 to days), travel category (Budget 0.7 / Standard 1.0 / Premium 1.8), transportation (Bus 0.8 / Van 1.0 / Private Car 1.6), accommodation (Guest House 0.8 / Hotel 1.0 / Resort 1.6), destination category filter. Departure city is recorded and shown on the itinerary and PDF; cost estimates are per destination.
+## 3. Pakistan Trip Planner
 
-**Calculation rules:** transport = per-person cost x multiplier x travellers; rooms = ceil(travellers / room capacity); accommodation = room cost x multipliers x rooms x nights; food = per-person/day x multiplier x travellers x days; activities = per person x travellers; emergency = 10% of the subtotal; total = subtotal + emergency; per person = total / travellers.
+### Summary of Topic and Code
+**Topic:** object-oriented trip budgeting. `TripPlanner` validates the inputs, `TripCostCalculator` prices the trip, `TripFeasibilityChecker` compares it with the budget and `TripOptimizer` suggests affordable changes.
 
-**Validation:** non-numeric, zero or negative values, nights greater than days, traveller and duration limits, unknown destination or option. Validation is done on the backend.
+### Rules
+- 9 destinations are read from `data/destinations.json`.
+- Travellers 1-50, days 1-30, nights from 0 up to the number of days.
+- Category: Budget 0.7, Standard 1.0, Premium 1.8. Transport: Bus 0.8, Van 1.0, Private Car 1.6. Accommodation: Guest House 0.8, Hotel 1.0, Resort 1.6.
+- Rooms = travellers ÷ room capacity, rounded up. Zero nights means zero accommodation cost.
+- Emergency allowance = 10% of the subtotal.
+- Status: **Within Budget**, **Exactly Within Budget** or **Over Budget**.
+- A plan replaces the saved one only after it is confirmed.
 
-<p align="center"><img src="assets/trip_planner_flow.svg" alt="Trip planner flow" width="100%"></p>
+### Program Flow
+<p align="center"><img src="assets/trip_planner_flow.svg" alt="Trip planner flow chart" width="90%"></p>
 
-| Class | Method | Description |
-|---|---|---|
-| `TripPlanner` | `plan()` | Validates inputs, calculates costs, status |
-| `TripPlanner` | `propose()` | Builds a pending (unconfirmed) modified plan |
-| `TripPlanner` | `confirm()` | Promotes pending plan to confirmed with unique ID |
-| `TripPlanner` | `cancel()` | Discards pending plan |
-| `TripPlanner` | `itinerary()` | Day-wise itinerary for the days/nights |
-| `TripCostCalculator` | `calculate()` | All trip cost components (single source of truth) |
-| `TripFeasibilityChecker` | `check()` | Within / Exactly Within / Over Budget, remaining, shortage |
-| `TripOptimizer` | `alternatives()` | Recalculated, verified-affordable alternatives, ranked |
+### Code Methods Description
+| Method / Section | Purpose |
+|------------------|---------|
+| `validate_trip()` | Checks budget, travellers, days and nights |
+| `TripPlanner.plan()` | Builds a plan with costs and status |
+| `TripPlanner.propose()` | Builds a changed plan that is not yet confirmed |
+| `TripPlanner.confirm()` / `cancel()` | Saves the pending plan with a unique ID, or discards it |
+| `TripPlanner.itinerary()` | Day-wise itinerary |
+| `TripCostCalculator.calculate()` | All cost components |
+| `TripFeasibilityChecker.check()` | Status, remaining amount and shortage |
+| `TripOptimizer.alternatives()` | Recalculates changes and keeps only affordable ones, ranked |
 
-**Expected result:** 4 travellers, 3 days, 2 nights, Murree, Standard = **PKR 57,200** (PKR 14,300 per person).
+### Input Validation
+- Budget must be a finite number greater than zero.
+- Travellers, days and nights must be whole numbers within their limits.
+- The destination, category, transport and accommodation must be known values.
+- The departure city cannot be blank. It appears on the itinerary and PDF but does not change the price.
 
-## 5. Monthly Budget Manager
+### Expected Results
+| Input | Result |
+|-------|--------|
+| Murree, 4 people, 3 days, 2 nights, Standard, budget 100,000 | Total **PKR 57,200**, PKR 14,300 per person, Within Budget |
+| Same trip, budget 57,200 | Exactly Within Budget |
+| Same trip, budget 57,199 | Over Budget by PKR 1 |
+| Skardu, 4 people, 5 days, 4 nights, budget 100,000 | Over Budget by PKR 71,600, with alternatives |
 
-**Categories:** Home & Kitchen (Grocery, Electricity, Gas, Water, Internet, Rent, Kitchen supplies, Medical, Transportation, Emergency savings, Other) and Personal Finance (Personal care, Fitness, Health, Shopping, Clothing, Food, Transportation, Education, Entertainment, Investments & savings, Other), plus custom categories.
+---
 
-**Validation:** amounts must be positive (planned amounts may be 0), no duplicate or blank categories, unknown categories/IDs rejected, categories with expenses cannot be deleted.
+## 4. Monthly Budget Manager
 
-<p align="center"><img src="assets/monthly_budget_flow.svg" alt="Monthly budget flow" width="100%"></p>
+### Summary of Topic and Code
+**Topic:** collections and file handling. `MonthlyBudget` holds categories and expenses. `MonthlyBudgetManager` saves budgets to JSON and exports expenses to CSV.
 
-| Class | Method | Description |
-|---|---|---|
-| `MonthlyBudget` | `add_category()` | Custom category |
-| `MonthlyBudget` | `set_planned()` | Planned amount |
-| `MonthlyBudget` | `delete_category()` | Remove category |
-| `MonthlyBudget` | `add_expense()` | Record expense with unique ID |
-| `MonthlyBudget` | `update_expense()` | Edit expense |
-| `MonthlyBudget` | `delete_expense()` | Delete expense |
-| `MonthlyBudget` | `by_category()` | defaultdict grouping |
-| `MonthlyBudget` | `actual_totals()` | Counter totals |
-| `MonthlyBudget` | `overspent()` | Overspent categories |
-| `MonthlyBudget` | `summary()` | Planned, actual, remaining, savings, % |
-| `MonthlyBudget` | `unallocated()` | Total minus planned |
-| `MonthlyBudgetManager` | `save()` | JSON save (replaces same month/type) |
-| `MonthlyBudgetManager` | `load_all()` | Safe load, skips corrupted records |
-| `MonthlyBudgetManager` | `export_csv()` | CSV export of expenses |
+### Rules
+- Two budget types: **Home & Kitchen** and **Personal Finance**, each with default categories.
+- Custom categories are allowed; names must be unique.
+- A category that has expenses cannot be deleted.
+- Savings = total amount − actual spending.
+- A category is overspent when actual spending is more than its planned amount.
 
-**Expected result:** budget 50,000 with expenses 12,000 + 20,000 gives savings 18,000 (36.0%).
+### Program Flow
+<p align="center"><img src="assets/monthly_budget_flow.svg" alt="Monthly budget flow chart" width="90%"></p>
 
-## 6. Trip Disruption Recovery Planner (shown as "Travel Emergency Support")
+### Code Methods Description
+| Method / Section | Purpose |
+|------------------|---------|
+| `add_category()`, `set_planned()`, `delete_category()` | Manage categories and planned amounts |
+| `add_expense()`, `update_expense()`, `delete_expense()` | Manage expenses with unique IDs |
+| `by_category()` | Groups expenses with `defaultdict` |
+| `actual_totals()` | Totals per category with `Counter` |
+| `overspent()` | Lists overspent categories |
+| `summary()` | Returns a `Summary` named tuple |
+| `unallocated()` | Total minus planned |
+| `MonthlyBudgetManager.save()`, `load_all()`, `export_csv()` | JSON storage and CSV export |
+| `PDFReportGenerator.budget_report()` | Monthly PDF report |
 
-**Problem:** road blockages, landslides, snowfall or delays in Northern Pakistan can force extra nights and unplanned spending. **Inputs:** scenario, additional stay days, extra hotel cost per night, extra food per person per day, extra transport, other costs. **Calculations:** extra accommodation = hotel x rooms x days; extra food = food x travellers x days; total additional; updated cost; remaining or shortage. **Recommendations** are computed from app data: cheaper guest house saving, 25% food saving, skipping activities, emergency reserve coverage, and verified partner deals only if configured.
+### Input Validation
+- Total and expense amounts must be finite numbers greater than zero.
+- Planned amounts can be zero but not negative.
+- Blank or duplicate categories, unknown categories and unknown expense IDs are rejected.
+- Damaged records in `data/budgets.json` are skipped without crashing.
 
-<p align="center"><img src="assets/disruption_recovery_flow.svg" alt="Disruption flow" width="100%"></p>
+### Expected Results
+| Input | Result |
+|-------|--------|
+| Total 50,000; expenses 12,000 and 20,000 | Savings **PKR 18,000 (36.0%)** |
+| Grocery planned 10,000, spent 12,000 | Grocery listed as overspent |
+| Total −5 | `Monthly amount must be greater than zero` |
 
-| Class | Method | Description |
-|---|---|---|
-| `DisruptionRecoveryPlanner` | `simulate()` | Extra costs, updated cost, reserve check, recommendations |
+---
 
-**Implemented example (from the real run in section 12):** Murree trip, 2-day blockage, hotel PKR 3,000/night, food PKR 1,000/person/day gives additional cost PKR 20,000 and updated cost PKR 77,200.
+## 5. Travel Emergency Support
 
-## 7. Budget Stress Test
+### Summary of Topic and Code
+**Topic:** scenario simulation. `DisruptionRecoveryPlanner.simulate()` adds the cost of a delay to a confirmed trip. **It is a simulation: there is no live road or weather data.**
 
-**Purpose:** show financial risk before travelling. **Scenarios:** hotel, food or transport price increase, emergency expense, longer trip, road-blockage stay, custom expense, or any combination. **Result labels:** Safe Within Budget, Budget at Risk, Over Budget (plus an "exactly within budget" flag when PKR 0 remains). Brief example: budget 50,000, cost 42,000, extra 8,000 gives updated 50,000, remaining 0 (verified by `test_example_from_brief`).
+### Rules
+- Scenarios: road blockage (1, 2 or 3 days), snowfall delay (2), landslide delay (3), custom.
+- Extra stay = hotel per night × rooms × days.
+- Extra food = food per person per day × travellers × days.
+- Total extra = stay + food + transport + other.
+- Partner deals appear only when marked `verified` in `data/partner_deals.json`. None are included.
 
-<p align="center"><img src="assets/budget_stress_test_flow.svg" alt="Stress test flow" width="100%"></p>
+### Program Flow
+<p align="center"><img src="assets/disruption_recovery_flow.svg" alt="Travel emergency support flow chart" width="90%"></p>
 
-| Class | Method | Description |
-|---|---|---|
-| `BudgetStressTest` | `run()` | Stressed cost and status |
-| `BudgetStressTest` | `run_preset()` | Combines predefined scenarios |
-| `BudgetStressTest` | `reset()` | Default zero inputs |
+### Code Methods Description
+| Method / Section | Purpose |
+|------------------|---------|
+| `SCENARIOS` | Scenario names and their extra days |
+| `DisruptionRecoveryPlanner.simulate()` | Extra costs, updated cost, reserve check and recommendations |
 
-## 8. UML Class Diagram
+### Input Validation
+- A trip must be confirmed first.
+- Days and amounts cannot be negative or non-numeric.
+- Extra days are converted to a whole number.
 
-Generated from the real classes in the code (methods are read from the classes themselves). `TripPlanner`, `TripOptimizer` and the extra features all reuse `TripCostCalculator`; `MonthlyBudgetManager` persists `MonthlyBudget`; `PDFReportGenerator` renders both report types.
+### Expected Results
+| Input (Murree trip, budget 100,000) | Result |
+|-------|--------|
+| 2-day blockage, hotel 3,000, food 1,000 | Extra **PKR 20,000**, updated cost PKR 77,200, remaining PKR 22,800 |
+| Emergency reserve PKR 5,200 | Short by PKR 14,800 |
 
-<p align="center"><img src="assets/uml_diagram.svg" alt="UML class diagram" width="100%"></p>
+---
 
-## 9. Key Concepts and Techniques Used
+## 6. Budget Stress Test
 
-| Concept | Where it is used |
-|---|---|
-| Variables, data types, constants | `utils/calculations.py` (multipliers, `EMERGENCY_PCT`), `validators.py` limits |
-| Conditions and loops | feasibility status, optimizer search loops, console menus |
-| Functions / reusable calculations | `fmt_pkr`, `ceil_div`, validators |
-| OOP: classes, objects, encapsulation | services, `MonthlyBudget`, frozen dataclass `Destination` |
-| Collections | `Counter` (actual totals), `defaultdict` (expenses by category), `deque` (recent activity), `namedtuple` (`Summary`), lists, dicts, sets/tuples |
-| JSON and CSV | `data_manager.py`, `budget_manager.export_csv` |
-| Validation and exceptions | `ValueError` with clear messages; HTTP 400 in Flask |
-| File handling | atomic JSON writes, missing/corrupted file recovery |
-| ReportLab | `pdf/pdf_generator.py` |
-| Pytest | parametrize, fixtures, `tmp_path` |
-| Flask, HTML, CSS, JavaScript | `app.py`, `templates/index.html`, `static/` (Chart.js for charts) |
+### Summary of Topic and Code
+**Topic:** risk testing with functions and constants. `BudgetStressTest` adds any combination of unexpected costs to a confirmed trip.
 
-## 10. Installation and How to Run
+### Rules
+- Scenarios: `hotel`, `food`, `transport`, `emergency`, `duration`, `roadblock`, `custom`.
+- **Over Budget:** remaining amount is below zero.
+- **Budget at Risk:** remaining amount is under 5% of the budget, including exactly zero.
+- **Safe Within Budget:** every other case.
+- Suggested reserve = 15% of the original trip cost.
+- The console uses fixed extra-stay rates (hotel 3,000, food 1,000); the web page lets you enter them.
 
-Requires **Python 3.10+**.
+### Program Flow
+<p align="center"><img src="assets/budget_stress_test_flow.svg" alt="Budget stress test flow chart" width="90%"></p>
+
+### Code Methods Description
+| Method / Section | Purpose |
+|------------------|---------|
+| `RISK_MARGIN`, `PRESET_NAMES` | The 5% limit and the scenario names |
+| `BudgetStressTest.run()` | Calculates the stressed cost and status |
+| `BudgetStressTest.run_preset()` | Combines the selected scenarios |
+| `BudgetStressTest.reset()` | Returns all extras to zero |
+
+### Input Validation
+- A trip must be confirmed first.
+- Values cannot be negative or non-numeric.
+- Unknown scenario names are rejected.
+
+### Expected Results
+| Input (Murree trip) | Result |
+|-------|--------|
+| Budget 100,000; hotel and food +20% | Extra PKR 8,400, **Safe Within Budget** |
+| Budget 60,000; emergency 1,000 | **Budget at Risk** |
+| Budget 60,000; emergency 5,000 and food +20% | **Over Budget** by PKR 5,800 |
+
+---
+
+## 7. UML Diagram
+A **class diagram** is used because the project is built from classes; it shows each class, its main members and which classes use or contain others.
+
+<p align="center"><img src="assets/uml_diagram.svg" alt="Class diagram" width="100%"></p>
+
+## 8. Concepts and Techniques Used
+- **OOP:** service classes, `@dataclass` models (`Destination` is frozen)
+- **Collections:** `Counter`, `defaultdict`, `deque`, `namedtuple`
+- **Control flow:** conditions for feasibility, loops for the optimizer and menus
+- **Validation and exceptions:** `ValueError` messages; HTTP 400 responses in Flask
+- **Files:** JSON with atomic writes, CSV export
+- **Reports:** PDF files with ReportLab
+- **Web:** Flask, HTML, CSS, JavaScript
+- **Testing:** Pytest with fixtures, parametrize and `tmp_path`
+
+## 9. How to Run
+**Requirements:** Python 3.10 or newer, with `flask`, `reportlab` and `pytest`.
 
 ```bash
-pip install -r requirements.txt        # pytest, reportlab, flask
-python main.py                         # console app  (python3 main.py / py main.py on Windows)
-python app.py                          # web app -> http://127.0.0.1:5000
-python -m pytest                       # tests (py -m pytest on Windows)
+git clone https://github.com/its-hiraaslam/python-smart-life-planner.git
+cd python-smart-life-planner
+pip install -r requirements.txt
 ```
 
-Edit `config/developer.json` with your own name, GitHub username and publishable email; they appear in every PDF footer. PDFs are generated only after you confirm (console: answer `y`; web: Reports & PDF page). Files are saved in `reports/`. The web charts load Chart.js from a CDN, so they need an internet connection.
+| Purpose | Command | Alternatives |
+|---------|---------|--------------|
+| Console app | `python main.py` | `python3 main.py` or `py main.py` |
+| Web app, then open `http://127.0.0.1:5000` | `python app.py` | `python3 app.py` or `py app.py` |
+| Tests | `python -m pytest` | `python3 -m pytest` or `py -m pytest` |
+| HTML preview | open `index.html` in a browser | no installation needed |
 
-## 11. Sample Execution (actual output)
+- Add your publishable email in `config/developer.json`; it appears in the PDF footer.
+- Flask web charts load Chart.js from the internet.
+- The web app reloads the last confirmed trip after a restart; the console app does not.
+- The HTML preview runs the same formulas in JavaScript. It does not save data or create PDF or CSV files.
 
-**Successful trip plan**
+## 10. Sample Execution
+Real console output. Menu lines are left out.
+
+### Trip Planner: success
 ```text
-Destinations: Murree, Nathiagali, Swat, Kalam, Hunza, Skardu, Naran, Lahore, Islamabad
-Budget PKR: Travellers: Days: Nights: Destination: Departure city: Category (Budget/Standard/Premium) [Standard]: Transport (Bus/Van/Private Car) [Van]: Accommodation (Guest House/Hotel/Resort) [Hotel]: 
+Budget PKR: 100000
+Travellers: 4
+Days: 3
+Nights: 2
+Destination: Murree
+Departure city: Lahore
+Category (Budget/Standard/Premium) [Standard]:
+Transport (Bus/Van/Private Car) [Van]:
+Accommodation (Guest House/Hotel/Resort) [Hotel]:
 (All costs are ESTIMATES, not live prices)
   transportation PKR 6,000
   accommodation  PKR 24,000
@@ -176,15 +339,31 @@ Budget PKR: Travellers: Days: Nights: Destination: Departure city: Category (Bud
   total          PKR 57,200
   per_person     PKR 14,300
   Rooms: 2 | Status: Within Budget | Remaining: PKR 42,800 | Shortage: PKR 0
-Confirm this plan? (y/n): Plan confirmed and saved. ID: Tea078b4c
-
-Goodbye!
+Confirm this plan? (y/n): y
+Plan confirmed and saved. ID: Tdc624411
 ```
-**Invalid input, then an over-budget trip with verified alternatives**
+
+### Trip Planner: invalid input, then over budget
 ```text
-Destinations: Murree, Nathiagali, Swat, Kalam, Hunza, Skardu, Naran, Lahore, Islamabad
-Budget PKR: Travellers: Days: Nights: Destination: Departure city: Category (Budget/Standard/Premium) [Standard]: Transport (Bus/Van/Private Car) [Van]: Accommodation (Guest House/Hotel/Resort) [Hotel]: Error: Budget must be greater than zero
-Budget PKR: Travellers: Days: Nights: Destination: Departure city: Category (Budget/Standard/Premium) [Standard]: Transport (Bus/Van/Private Car) [Van]: Accommodation (Guest House/Hotel/Resort) [Hotel]: 
+Budget PKR: 0
+Travellers: 4
+Days: 3
+Nights: 2
+Destination: Murree
+Departure city: Lahore
+Category (Budget/Standard/Premium) [Standard]:
+Transport (Bus/Van/Private Car) [Van]:
+Accommodation (Guest House/Hotel/Resort) [Hotel]:
+Error: Budget must be greater than zero
+Budget PKR: 100000
+Travellers: 4
+Days: 5
+Nights: 4
+Destination: skardu
+Departure city: Lahore
+Category (Budget/Standard/Premium) [Standard]:
+Transport (Bus/Van/Private Car) [Van]:
+Accommodation (Guest House/Hotel/Resort) [Hotel]:
 (All costs are ESTIMATES, not live prices)
   transportation PKR 32,000
   accommodation  PKR 72,000
@@ -199,13 +378,72 @@ Minimum budget needed: PKR 171,600 (increase by PKR 71,600)
  - Reduce travellers: Skardu, 2 people, 5d/4n, Standard/Van/Hotel = PKR 85,800
  - Reduce travellers: Skardu, 1 people, 5d/4n, Standard/Van/Hotel = PKR 62,700
  - Change destination: Murree, 4 people, 5d/4n, Standard/Van/Hotel = PKR 96,800
-Confirm this plan? (y/n): Not confirmed; previous confirmed plan unchanged.
-
-Goodbye!
+Confirm this plan? (y/n): n
+Not confirmed; previous confirmed plan unchanged.
 ```
-**Travel Emergency Support (simulated)**
+
+### Monthly Budget Manager: success
 ```text
-ra transport: Other emergency expenses: SIMULATED scenario (not live road information)
+Month (e.g. 2026-11): 2026-11
+Type (Home & Kitchen/Personal Finance): Home & Kitchen
+Total amount: 50000
+Budget created.
+Budget> 3
+Category: Grocery
+New planned amount: 10000
+Budget> 5
+Category: Grocery
+Amount: 12000
+Description: flour
+Date: 2026-11-02
+Expense ID 1
+Budget> 5
+Category: Rent
+Amount: 20000
+Description: rent
+Date: 2026-11-01
+Expense ID 2
+Budget> 10
+Planned PKR 10,000 | Actual PKR 32,000 | Remaining PKR 18,000 | Savings PKR 18,000 (36.0%) | Unallocated PKR 40,000
+Overspent: Grocery, Rent
+```
+
+### Monthly Budget Manager: rejected inputs
+```text
+Month (e.g. 2026-11): 2026-11
+Type (Home & Kitchen/Personal Finance): Home & Kitchen
+Total amount: -5
+Error: Monthly amount must be greater than zero
+Total amount: 50000
+Budget created.
+Budget> 5
+Category: Rent
+Amount: abc
+Description:
+Date:
+Error: Expense must be a number
+Budget> 2
+Category name: Rent
+Planned amount: 0
+Error: Duplicate category
+Budget> 2
+Category name:
+Planned amount: 0
+Error: Category name required
+Budget> 7
+Expense ID: 99
+Error: Expense 99 not found
+```
+
+### Travel Emergency Support: success
+```text
+Trip> 4
+Scenario: 2
+Extra hotel cost per night: 3000
+Extra food per person/day: 1000
+Extra transport: 0
+Other emergency expenses: 0
+SIMULATED scenario (not live road information)
   total_additional: PKR 20,000
   updated_cost: PKR 77,200
   remaining: PKR 22,800
@@ -214,121 +452,112 @@ ra transport: Other emergency expenses: SIMULATED scenario (not live road inform
  - Choose lower-cost local meals: a 25% cut saves about PKR 2,000
  - Skip optional activities: frees up to PKR 4,000
  - Emergency reserve PKR 5,200: short by PKR 14,800
-
-Goodbye!
 ```
-**Budget Stress Test**
+
+### Travel Emergency Support: no confirmed trip
 ```text
+Trip> 4
+Confirm a trip plan first.
+```
+
+### Budget Stress Test: safe
+```text
+Trip> 5
 Scenarios: hotel, food, transport, emergency, duration, roadblock, custom
-Choose (comma separated): Percentage increase [20]: Additional stay days [2]: Emergency amount [5000]: Custom expense [0]: Original PKR 57,200 | Extra PKR 8,400 | Updated PKR 65,600
+Choose (comma separated): hotel,food
+Percentage increase [20]:
+Additional stay days [2]:
+Emergency amount [5000]:
+Custom expense [0]:
+Original PKR 57,200 | Extra PKR 8,400 | Updated PKR 65,600
 Remaining PKR 34,400 | Shortage PKR 0 | Safe Within Budget
 Suggested reserve PKR 8,580
-
-Goodbye!
 ```
-**Monthly budget summary**
+
+### Budget Stress Test: over budget, then unknown scenario
 ```text
-Planned PKR 15,000 | Actual PKR 48,000 | Remaining PKR 32,000 | Savings PKR 32,000 (40.0%) | Unallocated PKR 65,000
-Overspent: Grocery, Rent
-
-Goodbye!
+Trip> 5
+Scenarios: hotel, food, transport, emergency, duration, roadblock, custom
+Choose (comma separated): emergency,food
+Percentage increase [20]:
+Additional stay days [2]:
+Emergency amount [5000]:
+Custom expense [0]:
+Original PKR 57,200 | Extra PKR 8,600 | Updated PKR 65,800
+Remaining PKR 0 | Shortage PKR 5,800 | Over Budget
+Suggested reserve PKR 8,580
+ - Reduce optional activities
+ - Choose a cheaper stay or food plan
+ - Increase the budget or keep a larger reserve
+Trip> 5
+Scenarios: hotel, food, transport, emergency, duration, roadblock, custom
+Choose (comma separated): meteor
+Percentage increase [20]:
+Additional stay days [2]:
+Emergency amount [5000]:
+Custom expense [0]:
+Error: Unknown scenario: meteor
 ```
 
-## 12. Test Cases and Results
+## 11. Test Cases
+**116 tests passed** (full output in [TEST_RESULTS.txt](TEST_RESULTS.txt)).
 
-**Actual Pytest summary:** `110 passed in 0.36s` (full output in `TEST_RESULTS.txt`).
+### Pakistan Trip Planner
+| # | Scenario | Inputs | Expected result |
+|---|----------|--------|-----------------|
+| 1 | Full cost breakdown | Murree, 4 people, 3d/2n | Total 57,200 |
+| 2 | Zero-night trip | nights 0 | Accommodation 0 |
+| 3 | Room count | 1, 2, 3, 5, 50 travellers | 1, 1, 2, 3, 25 rooms |
+| 4 | Boundaries | total, total + 1, total − 1 | Exactly / Within / Over |
+| 5 | Invalid trip inputs | empty, text, zero, negative, over limits | `ValueError` |
+| 6 | Non-finite or fractional inputs | `nan`, `inf`, 2.9 travellers | `ValueError` |
+| 7 | Unknown destination | `Mars` | `ValueError` |
+| 8 | Cancel a change | propose, then cancel | Confirmed plan unchanged |
+| 9 | Confirm a change | new destination and people | Costs recalculated and saved |
+| 10 | Affordable alternatives | Skardu, Premium, 120,000 | Every option within budget |
+| 11 | Transport and stay changes | Murree, 56,000 | Bus 55,880; Guest House 51,920 |
+| 12 | Nothing affordable | budget 100 | No options |
+| 13 | Category filter | Historical Places | Only Lahore or Islamabad |
 
-#### Trip Planner
+### Monthly Budget Manager
+| # | Scenario | Inputs | Expected result |
+|---|----------|--------|-----------------|
+| 1 | Totals | 50,000; expenses 12,000 and 20,000 | Savings 18,000 (36%) |
+| 2 | Edit and delete | change an expense, unknown ID 99 | Updated; ID 99 rejected |
+| 3 | Category rules | duplicate, blank, negative, in use | Rejected |
+| 4 | Invalid amounts | 0, −5, `abc`, empty | Rejected |
+| 5 | Savings limits | nothing spent; all spent | 100%; zero savings |
+| 6 | Save and export | save twice, export CSV | One record; CSV written |
+| 7 | Damaged file | broken JSON | Empty list, no crash |
 
-| # | Scenario | Input | Expected Result | Actual Result |
-|---|---|---|---|---|
-| 1 | Valid plan | 4 people, 3d/2n, Murree, PKR 100,000 | Within Budget, PKR 57,200 | Passed (1/1) |
-| 2 | Full cost breakdown | 4 people, 3d/2n Murree Standard | 6,000 / 24,000 / 18,000 / 4,000 / 5,200 = 57,200; 14,300 pp | Passed (1/1) |
-| 3 | Zero-night trip | nights = 0 | Accommodation PKR 0 | Passed (1/1) |
-| 4 | Rooms by capacity | 1, 2, 3, 5, 50 travellers | 1, 1, 2, 3, 25 rooms | Passed (5/5) |
-| 5 | Invalid budget/travellers/days/nights | empty, 0, text, negative, nights>days, limits | ValueError each | Passed (12/12) |
-| 6 | Exact / ±PKR 1 boundary | budget 57,200 / 57,201 / 57,199 | Exactly / Within / Over Budget | Passed (3/3) |
-| 7 | Emergency allowance | budget = total - emergency | Over Budget | Passed (1/1) |
-| 8 | Cancelled change | propose then cancel | Confirmed plan unchanged | Passed (1/1) |
-| 9 | Multi-parameter change | destination, travellers, days, nights, budget | Costs recalculated; confirm saves | Passed (1/1) |
-| 10 | Unknown destination | 'Mars' | ValueError | Passed (1/1) |
+### Travel Emergency Support
+| # | Scenario | Inputs | Expected result |
+|---|----------|--------|-----------------|
+| 1 | Five preset scenarios | hotel 3,000; food 1,000 | Costs match the formulas |
+| 2 | All cost parts | plus transport 2,000, other 1,500 | Extra 13,500 |
+| 3 | Reserve too small | budget 60,000, 2 days | Shortage 17,200 |
+| 4 | Partner deals | one verified, one not | Only the verified deal shown |
+| 5 | Cheaper stay | cheaper hotel 2,000 | Saving 4,000 |
+| 6 | Invalid values | negative or text | `ValueError` |
 
-#### Trip Optimization
+### Budget Stress Test
+| # | Scenario | Inputs | Expected result |
+|---|----------|--------|-----------------|
+| 1 | Price rises | hotel 10%, food 50%, transport 20% | 2,400; 9,000; 1,200 |
+| 2 | Exact budget | cost 42,000, extra 8,000, budget 50,000 | Remaining 0 |
+| 3 | Combined scenarios | several together | Sum of all extras |
+| 4 | Status labels | different budgets | Safe, At Risk, Over |
+| 5 | Unknown scenario | `meteor` | `ValueError` |
+| 6 | Reset | `reset()` | All zero |
 
-| # | Scenario | Input | Expected Result | Actual Result |
-|---|---|---|---|---|
-| 1 | Budget increase | budget 50,000 vs 57,200 | Increase by 7,200 | Passed (1/1) |
-| 2 | Verified alternatives | Skardu Premium, 120,000 | Every option recalculated and <= budget | Passed (1/1) |
-| 3 | Reduce duration / travellers | 70,000 for 4 people, 5 days | Both option types present | Passed (1/1) |
-| 4 | Destination change | Skardu, 100,000 | Murree offered | Passed (1/1) |
-| 5 | Transport / accommodation change | Murree, 56,000 | Bus = 55,880; Guest House = 51,920 | Passed (1/1) |
-| 6 | No match | budget 100 | No options | Passed (1/1) |
-| 7 | Category filter | Historical Places | Only Lahore / Islamabad | Passed (1/1) |
+### Shared Parts
+| # | Scenario | Inputs | Expected result |
+|---|----------|--------|-----------------|
+| 1 | JSON storage | missing, damaged, overwritten files | Safe default; latest value kept |
+| 2 | PDF reports | confirmed plan, monthly budget | PDF with details and footer on every page |
+| 3 | Console menus | invalid choice, full trip and budget runs | Correct messages and totals |
+| 4 | Web API | plan, confirm, simulate, save, PDF | Correct responses; bad input gives 400 |
 
-#### Disruption Recovery
+---
 
-| # | Scenario | Input | Expected Result | Actual Result |
-|---|---|---|---|---|
-| 1 | 1/2/3-day blockage, snow, landslide | hotel 3,000, food 1,000 | Extra stay costs match formula | Passed (5/5) |
-| 2 | Combined costs | +2,000 transport, +1,500 other | Total additional 13,500 | Passed (1/1) |
-| 3 | Insufficient reserve | budget 60,000 | Shortage 17,200 | Passed (1/1) |
-| 4 | No partner deals | deals = [] | No invented discount | Passed (1/1) |
-| 5 | Partner deals | one verified, one not | Only verified shown | Passed (1/1) |
-| 6 | Negative amounts | -1 in each field | ValueError | Passed (6/6) |
-
-#### Budget Stress Test
-
-| # | Scenario | Input | Expected Result | Actual Result |
-|---|---|---|---|---|
-| 1 | Hotel/food/transport increase | 10% / 50% / 20% | 2,400 / 9,000 / 1,200 | Passed (1/1) |
-| 2 | Brief example | 42,000 cost, 8,000 extra, 50,000 budget | Updated 50,000, remaining 0, exactly within | Passed (1/1) |
-| 3 | Multiple scenarios | all together | Sum of all additions | Passed (1/1) |
-| 4 | Safe / At Risk / Over | varied budgets | Correct label from numbers | Passed (1/1) |
-| 5 | Reset | reset() | All zero | Passed (1/1) |
-
-#### Monthly Budget Manager
-
-| # | Scenario | Input | Expected Result | Actual Result |
-|---|---|---|---|---|
-| 1 | Totals and overspending | 50,000 budget; Grocery 12,000 vs 10,000 | Savings 18,000 (36%), Grocery overspent | Passed (1/1) |
-| 2 | Update / delete / missing | edit, delete, id 99 | Works; ValueError for 99 | Passed (1/1) |
-| 3 | Custom categories | duplicate, blank, negative | Rejected | Passed (1/1) |
-| 4 | Invalid amounts | 0, -5, abc, empty | Rejected | Passed (4/4) |
-| 5 | Empty / zero savings | no expenses; all spent | 100% then 0 savings | Passed (1/1) |
-
-#### Data Persistence
-
-| # | Scenario | Input | Expected Result | Actual Result |
-|---|---|---|---|---|
-| 1 | Missing/empty/corrupted JSON | bad files | Default returned | Passed (1/1) |
-| 2 | Save/load JSON, CSV export | budget with expense | Round-trips | Passed (1/1) |
-| 3 | Corrupted budgets | '{bad' | Empty list, no crash | Passed (1/1) |
-| 4 | Atomic overwrite | save twice | Latest value | Passed (1/1) |
-
-#### PDF Generation
-
-| # | Scenario | Input | Expected Result | Actual Result |
-|---|---|---|---|---|
-| 1 | PDF before confirmation | None | ValueError | Passed (1/1) |
-| 2 | Trip PDF | confirmed plan | Total, status, GitHub, email; unique names; folder created | Passed (1/1) |
-| 3 | Footer on every page | 150-line itinerary | Footer count = page count | Passed (1/1) |
-| 4 | Monthly PDF | budget with overspend | Category rows and savings % | Passed (1/1) |
-| 5 | Disruption section | simulated result | 'SIMULATED' label | Passed (1/1) |
-
-## 13. Screenshots and Visualizations
-
-Screenshots of the working web application (taken in a headless browser without internet, so Chart.js charts are blank here; they render when online):
-
-| Dashboard | Trip Planner | Mobile |
-|---|---|---|
-| <img src="static/images/screenshot_dashboard.png" width="300"> | <img src="static/images/screenshot_trip_planner.png" width="300"> | <img src="static/images/screenshot_mobile.png" width="150"> |
-
-## 14. Limitations
-
-Costs are illustrative estimates. There is no live road, weather or hotel data. No partner discounts exist unless verified deals are added to `data/partner_deals.json`.
-
-## 15. Author
-
-- Name: *Hira Aslam* 
-- GitHub: [its-hiraaslam](https://github.com/its-hiraaslam)
-- Email: *hirachaudhary759@gmail.com* 
+**Author:** Hira Aslam · [github.com/its-hiraaslam](https://github.com/its-hiraaslam)

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" role="img" aria-label="Smart Life Planner: Pakistan trip planner and monthly budget manager">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1b3e"/><stop offset=".55" stop-color="#1b4b8a"/><stop offset="1" stop-color="#17603a"/></linearGradient></defs>
+<rect x="0" y="0" width="1000" height="260" rx="18" fill="url(#g)" stroke="none"/>
+<circle cx="935" cy="20" r="95" fill="#fff" opacity=".06"/><circle cx="40" cy="240" r="80" fill="#fff" opacity=".05"/>
+<path d="M0 260 L90 208 L150 236 L255 190 L350 240 L430 215 L520 260Z" fill="#fff" opacity=".08"/>
+<rect x="40" y="34" width="64" height="6" rx="3" fill="#f4c430" stroke="none"/>
+<text x="40" y="82" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#fff" text-anchor="start" xml:space="preserve">Smart Life Planner</text>
+<text x="40" y="118" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="28" font-weight="800" fill="#ffd43b" text-anchor="start" xml:space="preserve">Trips &amp; Monthly Budgets</text>
+<text x="40" y="150" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#dbe7ff" text-anchor="start" xml:space="preserve">Pakistan Trip Planner · Monthly Budget Manager</text>
+<text x="40" y="172" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#dbe7ff" text-anchor="start" xml:space="preserve">Emergency Support (simulated) · Budget Stress Test</text>
+<rect x="40" y="198" width="102.0" height="28" rx="14" fill="#ffffff" stroke="#ffffff" fill-opacity="0.14" stroke-opacity="0.45"/>
+<text x="91.0" y="217" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" xml:space="preserve">Python OOP</text>
+<rect x="152.0" y="198" width="65.0" height="28" rx="14" fill="#ffffff" stroke="#ffffff" fill-opacity="0.14" stroke-opacity="0.45"/>
+<text x="184.5" y="217" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" xml:space="preserve">Flask</text>
+<rect x="227.0" y="198" width="109.4" height="28" rx="14" fill="#ffffff" stroke="#ffffff" fill-opacity="0.14" stroke-opacity="0.45"/>
+<text x="281.7" y="217" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" xml:space="preserve">PDF Reports</text>
+<rect x="346.4" y="198" width="72.4" height="28" rx="14" fill="#ffffff" stroke="#ffffff" fill-opacity="0.14" stroke-opacity="0.45"/>
+<text x="382.59999999999997" y="217" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" xml:space="preserve">Pytest</text>
+<rect x="545" y="30" width="420" height="200" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<circle cx="568" cy="52" r="6" fill="#ff5f56"/><circle cx="588" cy="52" r="6" fill="#ffbd2e"/><circle cx="608" cy="52" r="6" fill="#27c93f"/>
+<text x="628" y="57" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start" xml:space="preserve">trip_calculator.py</text>
+<text x="566" y="86.0" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="13" xml:space="preserve"><tspan fill="#e6edf3">rooms = </tspan><tspan fill="#79c0ff">ceil_div</tspan><tspan fill="#e6edf3">(travellers, capacity)</tspan></text>
+<text x="566" y="104.5" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="13" xml:space="preserve"><tspan fill="#e6edf3">sub = </tspan><tspan fill="#79c0ff">sum</tspan><tspan fill="#e6edf3">(costs.values())</tspan></text>
+<text x="566" y="123.0" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="13" xml:space="preserve"><tspan fill="#e6edf3">emergency = </tspan><tspan fill="#79c0ff">round</tspan><tspan fill="#e6edf3">(sub * </tspan><tspan fill="#a5d6ff">0.10</tspan><tspan fill="#e6edf3">)</tspan></text>
+<text x="566" y="160.0" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="13" xml:space="preserve"><tspan fill="#ff7b72">if</tspan><tspan fill="#e6edf3"> total &lt; budget:</tspan></text>
+<text x="566" y="178.5" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="13" xml:space="preserve"><tspan fill="#e6edf3">    status = </tspan><tspan fill="#a5d6ff">&quot;Within Budget&quot;</tspan></text>
+<text x="566" y="197.0" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="13" xml:space="preserve"><tspan fill="#ff7b72">elif</tspan><tspan fill="#e6edf3"> total == budget:</tspan></text>
+<text x="566" y="215.5" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="13" xml:space="preserve"><tspan fill="#e6edf3">    status = </tspan><tspan fill="#a5d6ff">&quot;Exactly Within Budget&quot;</tspan></text>
+</svg>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Life Planner</title><link rel="stylesheet" href="/static/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script></head>
+<body>
+<header class="hero">
+<svg class="art" viewBox="0 0 700 190" role="img" aria-label="Northern Pakistan mountains, pine trees, lake and road">
+<rect width="700" height="190" fill="#e8f2fb"/><circle cx="610" cy="40" r="22" fill="#f4c430"/>
+<path d="M0 150 L110 50 L180 105 L300 15 L420 110 L520 55 L700 150Z" fill="#8fb8de"/><path d="M300 15 L262 58 L300 46 L338 60Z" fill="#fff"/><path d="M110 50 L88 76 L110 68 L130 78Z" fill="#fff"/>
+<path d="M0 190 L0 140 Q150 110 300 140 T700 135 L700 190Z" fill="#2f7d4f"/><ellipse cx="520" cy="158" rx="90" ry="12" fill="#6aa7d8"/>
+<path d="M0 182 Q200 150 330 160 T700 170" stroke="#fbe3cf" stroke-width="9" fill="none"/><path d="M0 182 Q200 150 330 160 T700 170" stroke="#999" stroke-width="1.5" stroke-dasharray="8 8" fill="none"/>
+<g fill="#1f5c3a"><path d="M60 150 l14 -44 l14 44z"/><path d="M90 152 l12 -38 l12 38z"/><path d="M630 150 l14 -44 l14 44z"/><path d="M600 154 l12 -36 l12 36z"/></g>
+<g fill="#f0a868"><path d="M410 160 l16 -22 l16 22z"/></g></svg>
+<div class="title"><h1>Smart Life Planner</h1><p>Pakistan Trip Planner &amp; Monthly Budget Manager</p><span class="chip">Estimates only &bull; no live road data</span></div>
+</header>
+<nav aria-label="Main"><button data-t="home" class="on">Dashboard</button><button data-t="trip">Trip Planner</button><button data-t="emerg">Travel Emergency Support</button><button data-t="stress">Budget Stress Test</button><button data-t="month">Monthly Budget</button><button data-t="rep">Reports &amp; PDF</button><button data-t="about">About</button></nav>
+<div id="busy" hidden>Loading…</div>
+<main>
+<section id="home"><h2>Home / Dashboard</h2><div id="dash" class="cards"></div>
+<div class="two"><div class="box"><h3>Trip expense breakdown</h3><canvas id="cDash"></canvas><p id="dashE" class="empty"></p></div><div class="box"><h3>Recent activity</h3><ul id="recent"></ul></div></div></section>
+
+<section id="trip" hidden><h2>Pakistan Trip Planner</h2><p class="note">All travel costs are estimates, not guaranteed market prices.</p>
+<div class="box"><h3>Destination Selection</h3><label>Destination category<select id="dcat"></select></label><div id="destCards" class="cards"></div></div>
+<div class="box"><h3>Trip details</h3><div class="grid">
+<label>Budget (PKR)<input id="budget" type="number" min="1" value="100000"></label><label>Travellers<input id="trav" type="number" min="1" max="50" value="4"></label>
+<label>Days<input id="days" type="number" min="1" max="30" value="3"></label><label>Nights<input id="nights" type="number" min="0" value="2"></label>
+<label>Departure city<input id="dep" value="Lahore"></label><label>Destination<select id="dest"></select></label>
+<label>Travel category<select id="cat"></select></label><label>Transportation<select id="tpref"></select></label><label>Accommodation<select id="apref"></select></label></div>
+<button class="pri" id="plan">Calculate trip</button> <button id="loadConf">Modify confirmed plan</button></div>
+<div id="result" hidden>
+<div class="box"><h3>Trip Cost Breakdown</h3><div id="breakdown"></div><canvas id="cTrip"></canvas>
+<p><button class="pri" id="confirm">Confirm plan</button> <button id="cancel">Cancel changes</button></p></div>
+<div class="box"><h3>Day-Wise Itinerary</h3><ol id="itin"></ol></div>
+<div class="box"><h3>Trip Cost Optimization</h3><div id="opt"></div></div></div></section>
+
+<section id="emerg" hidden><h2>Travel Emergency Support</h2><p class="note">SIMULATION ONLY. This application has no live road, weather or closure data and never states a road is open, closed or safe.</p>
+<div class="box"><div class="grid"><label>Scenario<select id="scen"></select></label><label>Additional stay days<input id="ed" type="number" min="0" value="1"></label>
+<label>Additional hotel cost / night<input id="eh" type="number" min="0" value="0"></label><label>Additional food / person / day<input id="ef" type="number" min="0" value="0"></label>
+<label>Additional transport<input id="et" type="number" min="0" value="0"></label><label>Other emergency expenses<input id="eo" type="number" min="0" value="0"></label></div>
+<button class="pri" id="runE">Simulate</button></div><div id="eout" class="box" hidden></div><div class="box"><h3>Normal vs disrupted trip cost</h3><canvas id="cEm"></canvas></div></section>
+
+<section id="stress" hidden><h2>Budget Stress Test</h2><p class="note">Checks whether the confirmed trip budget survives unexpected expenses. Combine scenarios freely.</p>
+<div class="box"><div id="presets" class="checks"></div><div class="grid"><label>Percentage increase (%)<input id="spct" type="number" min="0" value="20"></label><label>Additional stay days<input id="sdays" type="number" min="0" value="2"></label>
+<label>Emergency expense (PKR)<input id="semer" type="number" min="0" value="5000"></label><label>Custom expense (PKR)<input id="scust" type="number" min="0" value="0"></label></div>
+<button class="pri" id="runS">Run test</button> <button id="resS">Reset</button></div><div id="sout" class="box" hidden></div><div class="box"><h3>Normal vs stressed budget</h3><canvas id="cStress"></canvas></div></section>
+
+<section id="month" hidden><h2>Monthly Budget Manager</h2>
+<div class="box"><h3>Create or load a monthly budget</h3><div class="grid"><label>Month<input id="mm" value="2026-11"></label><label>Budget type<select id="mt"></select></label><label>Total available (PKR)<input id="mtot" type="number" min="1" value="80000"></label></div>
+<button class="pri" id="mcreate">Create budget</button> <select id="saved" aria-label="Saved budgets"></select> <button id="mload">Load saved</button> <button id="msave">Save</button></div>
+<div id="mwrap" hidden>
+<div class="box"><h3>Expense Categories</h3><div class="grid"><label>Name<input id="cn" placeholder="e.g. Pets"></label><label>Planned amount<input id="cp" type="number" min="0" value="0"></label></div>
+<button id="cadd">Add category</button> <button id="cedit">Set planned amount</button> <button id="cdel">Delete category</button><div id="ctable"></div></div>
+<div class="box"><h3>Expenses</h3><div class="grid"><label>Category<select id="xc"></select></label><label>Amount<input id="xa" type="number" min="0" value="0"></label><label>Description<input id="xd"></label><label>Date<input id="xdt" type="date"></label><label>Expense ID (edit/delete)<input id="xid" type="number" min="1"></label></div>
+<button id="xadd" class="pri">Record expense</button> <button id="xedit">Edit amount</button> <button id="xdel">Delete</button> <label class="inl">View category <select id="xf"></select></label><div id="xtable"></div></div>
+<div class="box"><h3>Savings and Financial Summary</h3><div id="msum" class="cards"></div><div class="two"><div><h4>Planned vs actual</h4><canvas id="cPA"></canvas></div><div><h4>Savings progress</h4><canvas id="cSav"></canvas></div></div><h4>Remaining budget</h4><canvas id="cRem" height="60"></canvas></div></div></section>
+
+<section id="rep" hidden><h2>Previous Trips and Reports</h2><div class="box"><h3>Confirmed trips</h3><div id="trips"></div></div><div class="box"><h3>Saved PDF reports</h3><div id="pdfs"></div></div>
+<div class="box"><h3>PDF Report Generation</h3><p>Reports are created only after you confirm. A trip must be confirmed first; a monthly budget must exist.</p><button class="pri" id="pdfT">Generate trip PDF</button> <button class="pri" id="pdfB">Generate monthly budget PDF</button></div></section>
+
+<section id="about" hidden><h2>About / Developer Information</h2><div class="box" id="aout"></div><div class="box"><p>Smart Life Planner combines a Pakistan trip planner (with Travel Emergency Support and a Budget Stress Test) and a separate monthly budget manager. Costs are estimates; emergency scenarios are simulated; no partner discounts exist unless verified deals are configured in <code>data/partner_deals.json</code>.</p></div></section>
+</main><div id="msg" role="status" aria-live="polite"></div><script src="/static/js/app.js"></script></body></html>

@@ -1,0 +1,95 @@
+{
+ "_note": "All costs are ESTIMATES in PKR, not live market prices.",
+ "destinations": [
+  {
+   "name": "Murree",
+   "region": "Punjab",
+   "category": "Mountains",
+   "transport_pp": 1500,
+   "room_cost": 6000,
+   "food_pp": 1500,
+   "activities_pp": 1000,
+   "room_capacity": 2
+  },
+  {
+   "name": "Nathiagali",
+   "region": "KP",
+   "category": "Mountains",
+   "transport_pp": 2200,
+   "room_cost": 7000,
+   "food_pp": 1600,
+   "activities_pp": 1200,
+   "room_capacity": 2
+  },
+  {
+   "name": "Swat",
+   "region": "KP",
+   "category": "Mountains",
+   "transport_pp": 3000,
+   "room_cost": 6500,
+   "food_pp": 1500,
+   "activities_pp": 1500,
+   "room_capacity": 2
+  },
+  {
+   "name": "Kalam",
+   "region": "KP",
+   "category": "Lakes & Nature",
+   "transport_pp": 3800,
+   "room_cost": 7500,
+   "food_pp": 1700,
+   "activities_pp": 2000,
+   "room_capacity": 2
+  },
+  {
+   "name": "Hunza",
+   "region": "Gilgit-Baltistan",
+   "category": "Mountains",
+   "transport_pp": 7000,
+   "room_cost": 8000,
+   "food_pp": 1800,
+   "activities_pp": 3000,
+   "room_capacity": 2
+  },
+  {
+   "name": "Skardu",
+   "region": "Gilgit-Baltistan",
+   "category": "Lakes & Nature",
+   "transport_pp": 8000,
+   "room_cost": 9000,
+   "food_pp": 1900,
+   "activities_pp": 3500,
+   "room_capacity": 2
+  },
+  {
+   "name": "Naran",
+   "region": "KP",
+   "category": "Lakes & Nature",
+   "transport_pp": 3500,
+   "room_cost": 7500,
+   "food_pp": 1700,
+   "activities_pp": 2500,
+   "room_capacity": 2
+  },
+  {
+   "name": "Lahore",
+   "region": "Punjab",
+   "category": "Historical Places",
+   "transport_pp": 1000,
+   "room_cost": 6000,
+   "food_pp": 1800,
+   "activities_pp": 1500,
+   "room_capacity": 2
+  },
+  {
+   "name": "Islamabad",
+   "region": "ICT",
+   "category": "Historical Places",
+   "transport_pp": 1200,
+   "room_cost": 7000,
+   "food_pp": 1900,
+   "activities_pp": 1200,
+   "room_capacity": 2
+  }
+ ]
+}
