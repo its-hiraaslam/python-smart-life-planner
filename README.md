@@ -500,7 +500,7 @@ Error: Unknown scenario: meteor
 ```
 
 ## 11. Test Cases
-**116 tests passed** (full output in [TEST_RESULTS.txt](TEST_RESULTS.txt)).
+**119 tests passed** (full output in [TEST_RESULTS.txt](TEST_RESULTS.txt)).
 
 ### Pakistan Trip Planner
 | # | Scenario | Inputs | Expected result |
