@@ -3,7 +3,7 @@ esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'
 let META={},charts={},lastPlan=null,MS=null;
 function msg(t,ok=true){const m=$("msg");m.textContent=t;m.className=ok?"ok":"err";m.style.display="block";clearTimeout(msg.t);msg.t=setTimeout(()=>m.style.display="none",4000)}
 async function api(u,b){$("busy").hidden=false;try{const r=await fetch(u,b===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});const j=await r.json();if(!r.ok){msg(j.error||"Request failed",false);throw new Error(j.error)}return j}finally{$("busy").hidden=true}}
-function chart(id,type,labels,sets,opts={}){if(!window.Chart)return;if(charts[id])charts[id].destroy();const cols=["#1b4b8a","#f4c430","#2f7d4f","#f0a868","#8fb8de","#9cc5a1"];
+function chart(id,type,labels,sets,opts={}){if(!window.Chart)return;if(charts[id])charts[id].destroy();const cols=["#0C3B2E","#EBC85C","#6D9773","#B46617","#BBD3C0","#8A4F12"];
 charts[id]=new Chart($(id),{type,data:{labels,datasets:sets.map((s,i)=>({label:s.label,data:s.data,backgroundColor:type=="doughnut"?cols:cols[i%6]}))},options:{responsive:true,...opts}})}
 const opts=(a,sel)=>a.map(x=>`<option${x===sel?" selected":""}>${esc(x)}</option>`).join("");
 const fields=["Transport","Stay","Food","Activities","Emergency"],keys=["transportation","accommodation","food","activities","emergency"];

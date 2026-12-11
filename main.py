@@ -152,7 +152,10 @@ class App:
             if self.need_budget():
                 s = self.budget.summary(); print(f"Planned {fmt_pkr(s.planned)} | Actual {fmt_pkr(s.actual)} | Remaining {fmt_pkr(s.remaining)} | Savings {fmt_pkr(s.savings)} ({s.savings_pct}%) | Unallocated {fmt_pkr(self.budget.unallocated())}\nOverspent: {', '.join(self.budget.overspent()) or 'None'}")
         def save():
-            if self.need_budget(): self.mgr.save(self.budget); self.recent.append(f"Budget saved: {self.budget.month}"); print("Saved.")
+            if self.need_budget():
+                try: self.mgr.save(self.budget)
+                except ValueError as e: return print("Error:", e)
+                self.recent.append(f"Budget saved: {self.budget.month}"); print("Saved.")
         def load():
             allb = self.mgr.load_all()
             if not allb: return print("No saved budgets.")
